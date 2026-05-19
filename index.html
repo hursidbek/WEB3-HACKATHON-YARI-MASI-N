@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobEscrow — Decentralized Freelance Protocol</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0a0a0f;
+      color: #e2e8f0;
+      line-height: 1.6;
+      left: 0; top: 0; width: 100%; height: 100%;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2.5rem;
+      border-bottom: 1px solid #1e293b;
+      position: sticky; top: 0;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+    .logo { font-size: 1.3rem; font-weight: 700; color: #7c3aed; letter-spacing: -0.5px; }
+    .logo span { color: #a78bfa; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { color: #94a3b8; text-decoration: none; font-size: .9rem; transition: color .2s; }
+    .nav-links a:hover { color: #e2e8f0; }
+    .nav-btn {
+      background: #7c3aed; color: #fff;
+      padding: .5rem 1.25rem; border-radius: 8px;
+      text-decoration: none; font-size: .9rem; font-weight: 600;
+      transition: background .2s;
+    }
+    .nav-btn:hover { background: #6d28d9; }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 6rem 2rem 5rem;
+      background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(124,58,237,.18) 0%, transparent 70%);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(124,58,237,.15);
+      border: 1px solid rgba(124,58,237,.4);
+      color: #a78bfa;
+      font-size: .78rem; font-weight: 600; letter-spacing: .06em;
+      padding: .3rem .9rem; border-radius: 99px;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 1.25rem;
+    }
+    h1 .accent { color: #a78bfa; }
+    .hero p {
+      max-width: 580px; margin: 0 auto 2.5rem;
+      font-size: 1.15rem; color: #94a3b8;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: #7c3aed; color: #fff;
+      padding: .75rem 2rem; border-radius: 10px;
+      text-decoration: none; font-weight: 700;
+      transition: transform .15s, background .2s;
+    }
+    .btn-primary:hover { background: #6d28d9; transform: translateY(-2px); }
+    .btn-secondary {
+      background: transparent; color: #a78bfa;
+      border: 1px solid rgba(124,58,237,.5);
+      padding: .75rem 2rem; border-radius: 10px;
+      text-decoration: none; font-weight: 600;
+      transition: border-color .2s, transform .15s;
+    }
+    .btn-secondary:hover { border-color: #a78bfa; transform: translateY(-2px); }
+
+    /* STATS */
+    .stats {
+      display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+      padding: 2.5rem 2rem;
+      border-top: 1px solid #1e293b; border-bottom: 1px solid #1e293b;
+    }
+    .stat { text-align: center; }
+    .stat-value { font-size: 2rem; font-weight: 800; color: #a78bfa; }
+    .stat-label { font-size: .8rem; color: #64748b; text-transform: uppercase; letter-spacing: .08em; }
+
+    /* SECTION */
+    section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .section-label { color: #7c3aed; font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .5rem; }
+    .section-title { font-size: 2rem; font-weight: 800; letter-spacing: -.5px; margin-bottom: .75rem; }
+    .section-sub { color: #94a3b8; max-width: 540px; margin-bottom: 3rem; }
+
+    /* HOW IT WORKS */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+    .step {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 1.75rem 1.5rem;
+      position: relative;
+      transition: border-color .2s, transform .2s;
+    }
+    .step:hover { border-color: #7c3aed; transform: translateY(-4px); }
+    .step-num {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: rgba(124,58,237,.2); color: #a78bfa;
+      font-weight: 800; font-size: .85rem;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .step h3 { font-size: 1rem; font-weight: 700; margin-bottom: .4rem; }
+    .step p { font-size: .88rem; color: #64748b; }
+
+    /* FEATURES */
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .feature {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 2rem;
+      transition: border-color .2s;
+    }
+    .feature:hover { border-color: #7c3aed; }
+    .feature-icon { font-size: 1.75rem; margin-bottom: 1rem; }
+    .feature h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: .5rem; }
+    .feature p { font-size: .88rem; color: #64748b; }
+
+    /* ROLES */
+    .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .role {
+      background: #0f172a; border: 1px solid #1e293b;
+      border-radius: 12px; padding: 1.5rem;
+      transition: border-color .2s;
+    }
+    .role:hover { border-color: #7c3aed; }
+    .role-icon { font-size: 1.5rem; margin-bottom: .75rem; }
+    .role h3 { font-size: .95rem; font-weight: 700; margin-bottom: .4rem; }
+    .role ul { list-style: none; }
+    .role ul li { font-size: .8rem; color: #64748b; padding: .15rem 0; }
+    .role ul li::before { content: "› "; color: #7c3aed; }
+
+    /* STATUS MACHINE */
+    .flow {
+      background: #0f172a; border: 1px solid #1e293b;
+      border-radius: 14px; padding: 2rem;
+      display: flex; flex-wrap: wrap; align-items: center; gap: .75rem;
+    }
+    .status-badge {
+      background: rgba(124,58,237,.15); border: 1px solid rgba(124,58,237,.35);
+      color: #a78bfa; font-size: .8rem; font-weight: 600;
+      padding: .35rem .85rem; border-radius: 8px;
+    }
+    .arrow { color: #475569; font-size: 1.1rem; }
+    .status-badge.danger { background: rgba(239,68,68,.12); border-color: rgba(239,68,68,.35); color: #fca5a5; }
+    .status-badge.success { background: rgba(34,197,94,.12); border-color: rgba(34,197,94,.35); color: #86efac; }
+    .status-badge.warn { background: rgba(234,179,8,.1); border-color: rgba(234,179,8,.3); color: #fde047; }
+
+    /* TECH STACK */
+    .stack { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .tag {
+      background: #1e293b; color: #94a3b8;
+      font-size: .82rem; padding: .4rem 1rem; border-radius: 8px;
+      border: 1px solid #334155; font-weight: 500;
+    }
+
+    /* CTA */
+    .cta-section {
+      text-align: center; padding: 5rem 2rem;
+      background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(124,58,237,.14) 0%, transparent 70%);
+    }
+    .cta-section h2 { font-size: 2.25rem; font-weight: 800; margin-bottom: .75rem; }
+    .cta-section p { color: #94a3b8; margin-bottom: 2rem; font-size: 1.05rem; }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 2rem;
+      border-top: 1px solid #1e293b;
+      color: #475569; font-size: .82rem;
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      h1 { font-size: 2rem; }
+      .stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Job<span>Escrow</span></div>
+  <div class="nav-links">
+    <a href="#how">How It Works</a>
+    <a href="#features">Features</a>
+    <a href="#roles">Roles</a>
+    <a href="#stack">Stack</a>
+  </div>
+  <a href="https://github.com" class="nav-btn">View Contract</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">⛓ On-chain Freelance Protocol</div>
+  <h1>Trustless Work.<br /><span class="accent">On-chain Escrow.</span></h1>
+  <p>JobEscrow is a decentralized smart contract system that secures freelancer–client workflows with escrow payments, DAO arbitration, and verifiable reputation.</p>
+  <div class="hero-btns">
+    <a href="#how" class="btn-primary">See How It Works</a>
+    <a href="#features" class="btn-secondary">Explore Features</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-value">100%</div>
+    <div class="stat-label">On-chain</div>
+  </div>
+  <div class="stat">
+    <div class="stat-value">0</div>
+    <div class="stat-label">Middlemen</div>
+  </div>
+  <div class="stat">
+    <div class="stat-value">DAO</div>
+    <div class="stat-label">Arbitration</div>
+  </div>
+  <div class="stat">
+    <div class="stat-value">DID</div>
+    <div class="stat-label">Reputation System</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-label">Workflow</div>
+  <div class="section-title">How It Works</div>
+  <p class="section-sub">A simple 4-step flow that keeps both parties safe without any centralized escrow service.</p>
+  <div class="steps">
+    <div class="step"><div class="step-num">01</div><h3>Create Job</h3><p>Client creates a job on-chain with metadata and defines the freelancer address.</p></div>
+    <div class="step"><div class="step-num">02</div><h3>Fund Escrow</h3><p>Client deposits the agreed amount into the smart contract. Funds are locked until release.</p></div>
+    <div class="step"><div class="step-num">03</div><h3>Submit Proof</h3><p>Freelancer completes the work and submits a proof URI (IPFS/Arweave) on-chain.</p></div>
+    <div class="step"><div class="step-num">04</div><h3>Approve &amp; Pay</h3><p>Client approves and funds are released instantly. Freelancer's reputation counter increases.</p></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" style="padding-top:0">
+  <div class="section-label">Features</div>
+  <div class="section-title">Everything You Need</div>
+  <p class="section-sub">Three core pillars that solve the most critical freelance problems on-chain.</p>
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">🔒</div>
+      <h3>Escrow Payments</h3>
+      <p>Funds are locked in the contract and only released upon client approval or DAO resolution. No payment disputes possible.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">⚖️</div>
+      <h3>DAO Arbitration</h3>
+      <p>Any party can open a dispute. A juror pool votes within a time window to resolve it fairly — on-chain and transparent.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🏅</div>
+      <h3>Reputation &amp; Credentials</h3>
+      <p>Every approved job increments the freelancer's on-chain reputation. Credential issuers can verify skills and identity (DID-style).</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🏦</div>
+      <h3>DAO Treasury</h3>
+      <p>A community treasury funded by donations. Jurors vote on spend proposals, ensuring decentralized governance of platform funds.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🛡️</div>
+      <h3>Reentrancy Protected</h3>
+      <p>All critical functions use a reentrancy guard with the checks-effects-interactions pattern for maximum security.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📄</div>
+      <h3>IPFS Metadata</h3>
+      <p>Job descriptions and proof of work point to IPFS/Arweave hashes — immutable and decentralized storage.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATE MACHINE -->
+<section style="padding-top:0">
+  <div class="section-label">State Machine</div>
+  <div class="section-title">Job Status Flow</div>
+  <p class="section-sub">Each job progresses through defined states, with dispute branching at any point before approval.</p>
+  <div class="flow">
+    <span class="status-badge">Created</span>
+    <span class="arrow">→</span>
+    <span class="status-badge">Funded</span>
+    <span class="arrow">→</span>
+    <span class="status-badge">Submitted</span>
+    <span class="arrow">→</span>
+    <span class="status-badge success">Approved ✓</span>
+    <div style="width:100%; height:1px; background:#1e293b; margin:.5rem 0;"></div>
+    <span class="status-badge warn">Disputed ⚠</span>
+    <span class="arrow">→</span>
+    <span class="status-badge success">Resolved to Freelancer</span>
+    <span class="arrow">/</span>
+    <span class="status-badge danger">Resolved to Client</span>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section id="roles" style="padding-top:0">
+  <div class="section-label">Roles</div>
+  <div class="section-title">Who Does What</div>
+  <p class="section-sub">Each actor has clearly scoped permissions — no single point of control.</p>
+  <div class="roles">
+    <div class="role"><div class="role-icon">👑</div><h3>Admin</h3><ul><li>Add / remove jurors</li><li>Define credential issuers</li></ul></div>
+    <div class="role"><div class="role-icon">👔</div><h3>Client</h3><ul><li>Create &amp; fund jobs</li><li>Approve deliverables</li><li>Open disputes</li></ul></div>
+    <div class="role"><div class="role-icon">💻</div><h3>Freelancer</h3><ul><li>Submit proof of work</li><li>Open disputes</li><li>Earn reputation</li></ul></div>
+    <div class="role"><div class="role-icon">⚖️</div><h3>Juror</h3><ul><li>Vote on disputes</li><li>Vote on treasury proposals</li></ul></div>
+    <div class="role"><div class="role-icon">🏅</div><h3>Credential Issuer</h3><ul><li>Register user credentials</li><li>Verify identity / skills</li></ul></div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section id="stack" style="padding-top:0">
+  <div class="section-label">Technology</div>
+  <div class="section-title">Tech Stack</div>
+  <p class="section-sub">Built with modern Web3 primitives for security, scalability, and composability.</p>
+  <div class="stack">
+    <span class="tag">Solidity ^0.8.24</span>
+    <span class="tag">EVM Compatible</span>
+    <span class="tag">IPFS / Arweave</span>
+    <span class="tag">DAO Governance</span>
+    <span class="tag">DID Credentials</span>
+    <span class="tag">Reentrancy Guard</span>
+    <span class="tag">On-chain Voting</span>
+    <span class="tag">Escrow Pattern</span>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Ready to Build the Future of Work?</h2>
+  <p>Deploy JobEscrow and eliminate payment disputes from your freelance workflow — forever.</p>
+  <a href="#" class="btn-primary">View Smart Contract</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>JobEscrow Protocol · Built for the decentralized web · 2026</p>
+</footer>
+
+</body>
+</html>
